@@ -1,19 +1,32 @@
-def pode_reservar(reservas,data,hora_inicio, hora_fim):
+def pode_reservar(reservas, data, hora_inicio, hora_fim):
+    """
+    Verifica se uma nova reserva pode ser realizada.
 
-    if hora_inicio >= hora_fim: # Evita reserva inválida
+    Cada reserva deve conter as chaves:
+    - data
+    - status
+    - hora_inicio
+    - hora_fim
+
+    Retorna False quando o intervalo informado é inválido ou quando
+    existe conflito com uma reserva aprovada na mesma data.
+    Caso contrário, retorna True.
+    """
+
+    if hora_inicio >= hora_fim:
         return False
 
-    for reserva in reservas: # Laço
-
-        if reserva["data"] != data: # reserva atual é diferente da nova reserva?
+    for reserva in reservas:
+        if reserva["data"] != data:
             continue
 
         if reserva["status"] != "APROVADA":
-            continue # Próx. Reserva
+            continue
 
         if (
-            hora_inicio < reserva["hora_fim"] and hora_fim > reserva["hora_inicio"]): # Nova reserva antes ou depois da existente?
-
+            hora_inicio < reserva["hora_fim"]
+            and hora_fim > reserva["hora_inicio"]
+        ):
             return False
 
     return True
